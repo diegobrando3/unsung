@@ -20,7 +20,6 @@ public class IntroCutscene : MonoBehaviour
     public float letterDelay = 0.04f;
     public float fadeTime = 1.5f;
     public bool playOnStart = true;
-    // sahne yeniden yüklenince giriş tekrar oynamasın
 
     string shown = "";
     float alpha = 0f;
@@ -52,23 +51,21 @@ public class IntroCutscene : MonoBehaviour
         playing = true;
         Freeze(true);
 
+        // ekran siyaha dönsün (yıldızdan çağrıldıysa)
         if (fadeInFirst && fadeTime > 0f)
         {
             float t = 0f;
-            float startAlpha = alpha;
+            float from = alpha;
             while (t < fadeTime)
             {
                 t += Time.deltaTime;
-                alpha = Mathf.Lerp(startAlpha, 1f, t / fadeTime);
+                alpha = Mathf.Lerp(from, 1f, t / fadeTime);
                 yield return null;
             }
-            alpha = 1f;
         }
-        else
-        {
-            alpha = 1f;
-        }
+        alpha = 1f;
 
+        // yazılar
         foreach (string line in script)
         {
             shown = "";
@@ -93,7 +90,27 @@ public class IntroCutscene : MonoBehaviour
             while (!Input.GetKeyDown(KeyCode.Space)) yield return null;
         }
 
+        shown = "";
+
+        // yıldızdan çağrıldıysa: ekran siyah kalsın, sahneyi yükle
+        if (onDone != null)
+        {
+            playing = false;
+            onDone();
+            yield break;
+        }
+
+        // giriş cutscene'i: ekran yavaşça açılsın, hero serbest kalsın
+        float startAlpha = alpha;
+        float fade = 0f;
+        while (fade < fadeTime)
+        {
+            fade += Time.deltaTime;
+            alpha = Mathf.Lerp(startAlpha, 0f, fade / fadeTime);
+            yield return null;
+        }
         alpha = 0f;
+
         Freeze(false);
         playing = false;
     }

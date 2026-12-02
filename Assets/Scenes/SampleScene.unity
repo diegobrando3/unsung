@@ -131,7 +131,7 @@ GameObject:
   - component: {fileID: 174402588}
   - component: {fileID: 174402587}
   m_Layer: 0
-  m_Name: Screenshot 2026-12-02 021102_0 (4)
+  m_Name: ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -500,7 +500,7 @@ GameObject:
   - component: {fileID: 369723895}
   - component: {fileID: 369723894}
   m_Layer: 0
-  m_Name: Screenshot 2026-12-02 021102_0 (6)
+  m_Name: ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -639,7 +639,7 @@ GameObject:
   - component: {fileID: 454529054}
   - component: {fileID: 454529053}
   m_Layer: 0
-  m_Name: Screenshot 2026-12-02 021102_0
+  m_Name: ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -981,9 +981,9 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.0008368201
+    x: 0
     y: 0
-    width: 0.9974896
+    width: 1
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
@@ -1071,7 +1071,7 @@ GameObject:
   - component: {fileID: 546568061}
   - component: {fileID: 546568060}
   m_Layer: 0
-  m_Name: Screenshot 2026-12-02 021102_0 (2)
+  m_Name: ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1350,7 +1350,7 @@ GameObject:
   - component: {fileID: 669282342}
   - component: {fileID: 669282341}
   m_Layer: 0
-  m_Name: Screenshot 2026-12-02 021102_0 (11)
+  m_Name: ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1546,7 +1546,7 @@ GameObject:
   - component: {fileID: 772336959}
   - component: {fileID: 772336958}
   m_Layer: 0
-  m_Name: Screenshot 2026-12-02 021102_0 (9)
+  m_Name: ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2054,7 +2054,7 @@ GameObject:
   - component: {fileID: 1265337468}
   - component: {fileID: 1265337467}
   m_Layer: 0
-  m_Name: Screenshot 2026-12-02 021102_0 (7)
+  m_Name: ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2193,7 +2193,7 @@ GameObject:
   - component: {fileID: 1350338973}
   - component: {fileID: 1350338972}
   m_Layer: 0
-  m_Name: Screenshot 2026-12-02 021102_0 (10)
+  m_Name: ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2332,7 +2332,7 @@ GameObject:
   - component: {fileID: 1634526205}
   - component: {fileID: 1634526204}
   m_Layer: 0
-  m_Name: Screenshot 2026-12-02 021102_0 (1)
+  m_Name: ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2784,7 +2784,7 @@ GameObject:
   - component: {fileID: 1794866783}
   - component: {fileID: 1794866782}
   m_Layer: 0
-  m_Name: Screenshot 2026-12-02 021102_0 (3)
+  m_Name: ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3038,7 +3038,7 @@ GameObject:
   - component: {fileID: 1911262293}
   - component: {fileID: 1911262292}
   m_Layer: 0
-  m_Name: Screenshot 2026-12-02 021102_0 (8)
+  m_Name: ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3407,7 +3407,7 @@ GameObject:
   - component: {fileID: 2039312359}
   - component: {fileID: 2039312358}
   m_Layer: 0
-  m_Name: Screenshot 2026-12-02 021102_0 (5)
+  m_Name: ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

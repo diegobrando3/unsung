@@ -6,10 +6,17 @@ public class PlayerMovement : MonoBehaviour
     public float speed = 5f;
     public float jumpForce = 10f;
 
+    [Header("Zıplama toleransı")]
+    public float coyoteTime = 0.12f;   // platformdan düştükten sonra zıplayabilme süresi
+    public float jumpBufferTime = 0.12f; // yere değmeden önce basılan Space'in hatırlanma süresi
+
     Rigidbody2D rb;
     Animator anim;
     SpriteRenderer sr;
     bool isGrounded;
+
+    float coyoteCounter;
+    float jumpBufferCounter;
 
     void Awake()
     {
@@ -31,11 +38,25 @@ public class PlayerMovement : MonoBehaviour
         if (x != 0)
             sr.flipX = x < 0;
 
-        // yerdeyken zıpla
-        if (Input.GetButtonDown("Jump") && isGrounded)
+        // yerdeyken sayaç dolu, havadayken azalır
+        if (isGrounded && rb.linearVelocity.y <= 0.1f)
+            coyoteCounter = coyoteTime;
+        else
+            coyoteCounter -= Time.deltaTime;
+
+        // Space'e basılınca sayaç dolar, sonra azalır
+        if (Input.GetButtonDown("Jump"))
+            jumpBufferCounter = jumpBufferTime;
+        else
+            jumpBufferCounter -= Time.deltaTime;
+
+        // iki sayaç da pozitifse zıpla
+        if (jumpBufferCounter > 0f && coyoteCounter > 0f)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             isGrounded = false;
+            jumpBufferCounter = 0f;
+            coyoteCounter = 0f;
         }
     }
 
@@ -48,7 +69,7 @@ public class PlayerMovement : MonoBehaviour
     {
         foreach (ContactPoint2D temas in col.contacts)
         {
-            if (temas.normal.y > 0.5f) // bunu bılmıyom
+            if (temas.normal.y > 0.5f)
             {
                 isGrounded = true;
                 return;

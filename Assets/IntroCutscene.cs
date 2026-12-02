@@ -1,13 +1,14 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
 public class IntroCutscene : MonoBehaviour
 {
     public PlayerMovement player;
-    public SpriteRenderer actor;
+    public SpriteRenderer actor;    // CutsceneHero
     public float actorSize = 0.3f;
-    [Range(0f, 1f)] public float actorX = 0.5f; // 0 = sol, 1 = sağ
-    [Range(0f, 1f)] public float actorY = 0.9f; // 0 = üst, 1 = alt (karakterin ayakları)
+    [Range(0f, 1f)] public float actorX = 0.5f;
+    [Range(0f, 1f)] public float actorY = 0.9f;
 
     [TextArea]
     public string[] lines = {
@@ -18,55 +19,109 @@ public class IntroCutscene : MonoBehaviour
 
     public float letterDelay = 0.04f;
     public float fadeTime = 1.5f;
+    public bool playOnStart = true;
+    // sahne yeniden yüklenince giriş tekrar oynamasın
 
     string shown = "";
-    float alpha = 1f;
+    float alpha = 0f;
+    bool playing;
 
-    IEnumerator Start()
+    void Start()
     {
-        if (actor != null) actor.enabled = false; // sahnede görünmesin, sadece animasyonu oynasın
-        // cutscene sırasında hero kıpırdamasın
-        player.enabled = false;
+        if (player == null) player = FindFirstObjectByType<PlayerMovement>();
+        if (actor != null) actor.enabled = false;
 
-        foreach (string line in lines)
+        if (playOnStart)
+        {
+            alpha = 1f; // oyun hiç görünmeden siyahla başla
+            Play();
+        }
+    }
+
+    // onDone verilirse cutscene bitince ekran siyah kalır ve onDone çağrılır
+    public void Play(Action onDone = null, bool fadeInFirst = false, string[] customLines = null)
+    {
+        if (playing) return;
+        StartCoroutine(Run(onDone, fadeInFirst, customLines));
+    }
+
+    IEnumerator Run(Action onDone, bool fadeInFirst, string[] customLines)
+    {
+        string[] script = (customLines != null && customLines.Length > 0) ? customLines : lines;
+
+        playing = true;
+        Freeze(true);
+
+        if (fadeInFirst && fadeTime > 0f)
+        {
+            float t = 0f;
+            float startAlpha = alpha;
+            while (t < fadeTime)
+            {
+                t += Time.deltaTime;
+                alpha = Mathf.Lerp(startAlpha, 1f, t / fadeTime);
+                yield return null;
+            }
+            alpha = 1f;
+        }
+        else
+        {
+            alpha = 1f;
+        }
+
+        foreach (string line in script)
         {
             shown = "";
-            yield return null; // aynı space iki kere olmasın
+            yield return null; // aynı Space basışı iki kere sayılmasın
 
-            // harf harf 
-            float t = 0f;
+            // harf harf yaz, Space'e basılırsa hepsini göster
+            float timer = 0f;
             while (shown.Length < line.Length)
             {
                 if (Input.GetKeyDown(KeyCode.Space)) break;
-                t += Time.deltaTime;
-                int count = Mathf.Min(line.Length, (int)(t / letterDelay));
+                timer += Time.deltaTime;
+                int count = letterDelay > 0f
+                    ? Mathf.Min(line.Length, (int)(timer / letterDelay))
+                    : line.Length;
                 shown = line.Substring(0, count);
                 yield return null;
             }
             shown = line;
             yield return null;
 
-            // spacele devam
+            // devam etmek için Space
             while (!Input.GetKeyDown(KeyCode.Space)) yield return null;
         }
 
-        // siyah ekran geliyo
-        shown = "";
-        while (alpha > 0f)
+        alpha = 0f;
+        Freeze(false);
+        playing = false;
+    }
+
+    void Freeze(bool freeze)
+    {
+        if (player == null) return;
+        player.enabled = !freeze;
+
+        Rigidbody2D rb = player.GetComponent<Rigidbody2D>();
+        if (rb != null)
         {
-            alpha -= Time.deltaTime / fadeTime;
-            yield return null;
+            if (freeze) rb.linearVelocity = Vector2.zero;
+            rb.simulated = !freeze;
         }
 
-        player.enabled = true;
-        enabled = false;
+        Animator anim = player.GetComponent<Animator>();
+        if (freeze && anim != null) anim.SetBool("IsWalking", false);
     }
 
     void OnGUI()
     {
         float a = Mathf.Clamp01(alpha);
+        if (a <= 0f) return;
+
         GUI.color = new Color(0f, 0f, 0f, a);
         GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture);
+
         GUI.color = Color.white;
         GUIStyle style = new GUIStyle(GUI.skin.label);
         style.fontSize = Screen.height / 20;
@@ -77,6 +132,7 @@ public class IntroCutscene : MonoBehaviour
 
         DrawActor(a);
     }
+
     void DrawActor(float a)
     {
         if (actor == null || actor.sprite == null) return;
